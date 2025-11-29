@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        :root {
+            --aws-orange: #FF9900;
+            --aws-gray-100: #F2F3F3;
+            --aws-gray-200: #EAEDED;
+            --aws-gray-600: #5D6D7E;
+            --aws-gray-700: #34495E;
+            --aws-gray-800: #2C3E50;
+            --success: #16A085;
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--aws-gray-100);
+            margin: 0;
+            padding: 20px;
+            color: var(--aws-gray-800);
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 24px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--aws-gray-200);
+        }
+
+        .header .material-icons {
+            color: var(--aws-orange);
+            font-size: 28px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .setting-group {
+            margin-bottom: 24px;
+        }
+
+        .setting-label {
+            font-weight: 500;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .setting-input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid var(--aws-gray-200);
+            border-radius: var(--border-radius);
+            font-size: 14px;
+        }
+
+        .btn {
+            background: var(--aws-orange);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn:hover {
+            background: #E68900;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span class="material-icons">settings</span>
+            <h1>Extension Settings</h1>
+        </div>
+
+        <div class="setting-group">
+            <label class="setting-label">API Endpoint</label>
+            <input type="url" id="apiEndpoint" class="setting-input" placeholder="http://localhost:8000">
+        </div>
+
+        <div class="setting-group">
+            <label class="setting-label">Scan Interval (seconds)</label>
+            <input type="number" id="scanInterval" class="setting-input" min="1" max="60" value="5">
+        </div>
+
+        <div class="setting-group">
+            <label class="setting-label">Frontend URL</label>
+            <input type="url" id="frontendUrl" class="setting-input" placeholder="http://localhost:3000">
+        </div>
+
+        <button class="btn" id="saveSettings">Save Settings</button>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>

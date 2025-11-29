@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        :root {
+            --aws-orange: #FF9900;
+            --aws-gray-100: #F2F3F3;
+            --aws-gray-200: #EAEDED;
+            --aws-gray-300: #D5DBDB;
+            --aws-gray-600: #5D6D7E;
+            --aws-gray-700: #34495E;
+            --aws-gray-800: #2C3E50;
+            --success: #16A085;
+            --error: #E74C3C;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.12);
+            --border-radius: 8px;
+        }
+
+        body {
+            width: 350px;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            margin: 0;
+            background: var(--aws-gray-100);
+            color: var(--aws-gray-800);
+        }
+
+        .header {
+            background: white;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--aws-gray-200);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header .material-icons {
+            color: var(--aws-orange);
+            font-size: 24px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--aws-gray-800);
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .status-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--aws-gray-200);
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .status-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--success);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .status-icon.inactive {
+            background: var(--error);
+        }
+
+        .status-icon .material-icons {
+            color: white;
+            font-size: 18px;
+        }
+
+        .status-text {
+            font-weight: 500;
+            color: var(--aws-gray-800);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: var(--aws-gray-100);
+            padding: 12px;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--aws-gray-200);
+        }
+
+        .stat-number {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--aws-orange);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--aws-gray-600);
+            font-weight: 500;
+        }
+
+        .history-section {
+            margin-top: 16px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--aws-gray-800);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title .material-icons {
+            font-size: 16px;
+            color: var(--aws-gray-600);
+        }
+
+        .history-item {
+            background: white;
+            padding: 12px;
+            border-radius: var(--border-radius);
+            margin-bottom: 8px;
+            font-size: 12px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--aws-gray-200);
+        }
+
+        .history-item .result {
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .history-item .result.deepfake {
+            color: var(--error);
+        }
+
+        .history-item .result.real {
+            color: var(--success);
+        }
+
+        .history-item .result .material-icons {
+            font-size: 14px;
+        }
+
+        .history-item .details {
+            color: var(--aws-gray-600);
+            font-size: 11px;
+        }
+
+        .action-section {
+            margin-bottom: 16px;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            justify-content: center;
+        }
+
+        .action-btn:disabled {
+            background: var(--aws-gray-300);
+            color: var(--aws-gray-600);
+            cursor: not-allowed;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 6px;
+            margin-top: 16px;
+        }
+
+        .btn {
+            padding: 8px 10px;
+            border: 1px solid var(--aws-gray-300);
+            border-radius: var(--border-radius);
+            background: white;
+            color: var(--aws-gray-700);
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+        }
+
+        .btn:hover {
+            background: var(--aws-gray-100);
+            border-color: var(--aws-gray-400);
+        }
+
+        .btn.primary {
+            background: var(--aws-orange);
+            color: white;
+            border-color: var(--aws-orange);
+        }
+
+        .btn.primary:hover {
+            background: #E68900;
+            border-color: #E68900;
+        }
+
+        .btn .material-icons {
+            font-size: 14px;
+        }
+
+        .no-history {
+            text-align: center;
+            color: var(--aws-gray-600);
+            font-size: 12px;
+            padding: 20px;
+            background: white;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--aws-gray-200);
+        }
+
+        .no-history .material-icons {
+            font-size: 24px;
+            color: var(--aws-gray-400);
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <span class="material-icons">security</span>
+        <h1>Deepfake Detector</h1>
+    </div>
+
+    <div class="content">
+        <div class="status-card">
+            <div class="status-indicator">
+                <div class="status-icon" id="statusDot">
+                    <span class="material-icons">check</span>
+                </div>
+                <span class="status-text" id="statusText">Ready to Scan</span>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" id="totalScans">0</div>
+                    <div class="stat-label">Total Scans</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="deepfakesFound">0</div>
+                    <div class="stat-label">Deepfakes Found</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-section">
+            <button class="btn primary action-btn" id="startScanning">
+                <span class="material-icons">play_arrow</span>
+                Start Scanning
+            </button>
+        </div>
+
+        <div class="history-section">
+            <div class="section-title">
+                <span class="material-icons">history</span>
+                Recent Scans
+            </div>
+            <div id="historyContainer">
+                <div class="no-history">
+                    <div class="material-icons">pending</div>
+                    No scans yet
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn" id="clearHistory">
+                <span class="material-icons">clear</span>
+                Clear
+            </button>
+            <button class="btn" id="settingsBtn">
+                <span class="material-icons">settings</span>
+                Settings
+            </button>
+            <button class="btn primary" id="openDashboard">
+                <span class="material-icons">dashboard</span>
+                Dashboard
+            </button>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
